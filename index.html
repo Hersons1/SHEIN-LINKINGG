@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SHEIN Link Generator</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      padding: 20px;
+    }
+    h2 {
+      text-align: center;
+    }
+    input, button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      font-size: 16px;
+    }
+    button {
+      background: #ff2f92;
+      color: white;
+      border: none;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h2>SHEIN Link Generator</h2>
+
+  <input id="sheinLink" placeholder="Paste SHEIN product or homepage link">
+  <input id="affiliateCode" placeholder="Your affiliate / referral code">
+
+  <button onclick="convertLink()">Convert Link</button>
+
+  <input id="result" placeholder="Your converted link will appear here">
+
+  <script>
+    function convertLink() {
+      const code = document.getElementById("affiliateCode").value.trim();
+
+      if (!code) {
+        alert("Please enter your affiliate code");
+        return;
+      }
+
+      const finalLink = "https://www.shein.com/?ref=" + code;
+      document.getElementById("result").value = finalLink;
+    }
+  </script>
+
+</body>
+    </html>
