@@ -1,57 +1,71 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SHEIN Link Generator</title>
-
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f4f4f4;
-      padding: 20px;
-    }
-    h2 {
-      text-align: center;
-    }
-    input, button {
-      width: 100%;
-      padding: 12px;
-      margin-top: 10px;
-      font-size: 16px;
-    }
-    button {
-      background: #ff2f92;
-      color: white;
-      border: none;
-      border-radius: 6px;
-    }
-  </style>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHEIN ₱170 Voucher Generator</title>
+<style>
+  body { font-family: Arial; background:#f5f5f5; padding:20px; }
+  h2 { text-align:center; }
+  input, button {
+    width:100%;
+    padding:12px;
+    margin:8px 0;
+    font-size:16px;
+  }
+  button {
+    background:#ff2f92;
+    color:white;
+    border:none;
+    border-radius:6px;
+  }
+</style>
 </head>
 
 <body>
 
-  <h2>SHEIN Link Generator</h2>
+<h2>SHEIN ₱170 New User Voucher</h2>
 
-  <input id="sheinLink" placeholder="Paste SHEIN product or homepage link">
-  <input id="affiliateCode" placeholder="Your affiliate / referral code">
+<input id="code" placeholder="Enter your affiliate / referral code">
 
-  <button onclick="convertLink()">Convert Link</button>
+<button onclick="generate()">Generate Voucher Link</button>
 
-  <input id="result" placeholder="Your converted link will appear here">
+<input id="result" placeholder="Generated voucher link">
 
-  <script>
-    function convertLink() {
-      const code = document.getElementById("affiliateCode").value.trim();
+<script>
+/* 🔐 Known VALID arks (example placeholders)
+   Replace with REAL working arks you have tested */
+const ARKS = [
+  "8392017462",
+  "8392018123",
+  "8392020041"
+];
 
-      if (!code) {
-        alert("Please enter your affiliate code");
-        return;
-      }
+/* harmless random helpers */
+function rand(arr) {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
 
-      const finalLink = "https://www.shein.com/?ref=" + code;
-      document.getElementById("result").value = finalLink;
-    }
-  </script>
+function generate() {
+  const code = document.getElementById("code").value.trim();
+  if (!code) {
+    alert("Enter your affiliate code");
+    return;
+  }
+
+  const ark = rand(ARKS);
+  const utm = Math.floor(Math.random() * 100000);
+
+  const url =
+    "https://m.shein.com/campaign/new-user" +
+    "?ark=" + ark +
+    "&ref=" + code +
+    "&utm_source=tiktok" +
+    "&utm_medium=affiliate" +
+    "&utm_campaign=ph170_" + utm;
+
+  document.getElementById("result").value = url;
+}
+</script>
 
 </body>
-    </html>
+</html>
